@@ -1,0 +1,110 @@
+
+<div class="login-page">
+
+    <div class="login-card">
+  
+      <a routerLink="/" class="back-home">
+        ← Back to Home
+      </a>
+  
+      <div class="login-header">
+        <div class="logo-icon">⛽</div>
+  
+        <h1>CNG Queue</h1>
+  
+        <h2>Welcome Back!</h2>
+  
+        <p>Sign in to manage your CNG queue.</p>
+      </div>
+  
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  
+        <!-- Mobile Number -->
+        <div class="form-group">
+  
+          <label for="mobileNumber">Mobile Number</label>
+  
+          <input
+            id="mobileNumber"
+            type="tel"
+            formControlName="mobileNumber"
+            placeholder="Enter your 10-digit mobile number"
+            maxlength="10"
+            autocomplete="tel"
+          />
+  
+          <small
+            class="error"
+            *ngIf="f['mobileNumber'].touched && f['mobileNumber'].hasError('required')">
+            Mobile number is required.
+          </small>
+  
+          <small
+            class="error"
+            *ngIf="f['mobileNumber'].touched && f['mobileNumber'].hasError('pattern')">
+            Enter a valid 10-digit Indian mobile number.
+          </small>
+  
+        </div>
+  
+        <!-- Password -->
+        <div class="form-group">
+  
+          <label for="password">Password</label>
+  
+          <div class="password-wrapper">
+  
+            <input
+              id="password"
+              [type]="passwordVisible ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+  
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()">
+              {{ passwordVisible ? 'Hide' : 'Show' }}
+            </button>
+  
+          </div>
+  
+          <small
+            class="error"
+            *ngIf="f['password'].touched && f['password'].hasError('required')">
+            Password is required.
+          </small>
+  
+          <small
+            class="error"
+            *ngIf="f['password'].touched && f['password'].hasError('minlength')">
+            Password must contain at least 6 characters.
+          </small>
+  
+        </div>
+  
+        <div class="forgot-password">
+          <a routerLink="/forgot-password">Forgot Password?</a>
+        </div>
+  
+        <button type="submit" class="signin-btn">
+          Sign In
+        </button>
+  
+        <p class="success-message" *ngIf="message">
+          {{ message }}
+        </p>
+  
+      </form>
+  
+      <div class="register-link">
+        Don't have an account?
+        <a routerLink="/register">Create an account</a>
+      </div>
+  
+    </div>
+  
+  </div>
+  
